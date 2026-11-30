@@ -89,36 +89,6 @@ void displayInorder(BSTNode* root) {
     }
 }
 
-void copyToVector(BSTNode* root, vector<Product>& list) {
-    if (root != nullptr) {
-        copyToVector(root->left, list);
-        list.push_back(root->p);
-        copyToVector(root->right, list);
-    }
-}
-
-void sortByPrice(BSTNode* root) {
-    vector<Product> list;
-    copyToVector(root, list);
-
-    int n = list.size();
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            if (list[j].price > list[j + 1].price) {
-                swap(list[j], list[j + 1]);
-            }
-        }
-    }
-
-    cout << "\n--- Products Sorted by Price ---\n";
-    for (int i = 0; i < n; i++) {
-        cout << "ID: " << list[i].id
-             << " | Name: " << list[i].name
-             << " | Price: " << list[i].price
-             << " | Qty: " << list[i].qty << "\n";
-    }
-}
-
 int main() {
     BSTNode* root = nullptr;
     int choice, id;
@@ -129,9 +99,8 @@ int main() {
         cout << "1. Add Product\n";
         cout << "2. Search Product by ID\n";
         cout << "3. Display All Products (Sorted by ID)\n";
-        cout << "4. Sort Products by Price\n";
-        cout << "5. View Activity Log\n";
-        cout << "6. Exit\n";
+        cout << "4. View Activity Log\n";
+        cout << "5. Exit\n";
         cout << "Enter choice: ";
         cin >> choice;
 
@@ -171,14 +140,10 @@ int main() {
                 break;
 
             case 4:
-                sortByPrice(root);
-                break;
-
-            case 5:
                 showLogs();
                 break;
 
-            case 6:
+            case 5:
                 return 0;
 
             default:
